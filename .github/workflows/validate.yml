@@ -4,20 +4,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - master
-      - main
-  pull_request:
+on: push
 
 env:
   DOCKER_SWARMKIT_USE_CONTAINER: 1
 
 jobs:
   validate:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -26,13 +20,10 @@ jobs:
           - generate-validate
           - vendor-validate
     steps:
-      -
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v3
-      -
-        name: Set up Docker Buildx
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
-      -
-        name: Run
+      - name: Run
         run: |
           make ${{ matrix.target }}
